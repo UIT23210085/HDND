@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang thông tin Bầu cử Đại biểu Quốc hội và HĐND các cấp - Xã Tân Nhựt</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            color: #1e293b;
+        }
+
+        /* Header Banner */
+        .header-banner {
+            background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 50%, #991b1b 100%);
+            color: white;
+            padding: 2rem 1rem 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(185, 28, 28, 0.3);
+        }
+
+        .header-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .vote-icon {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+        }
+
+        .header-banner h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-banner .subtitle {
+            color: #fecaca;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+        }
+
+        .header-banner .location {
+            color: #fbbf24;
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.4), 0 0 40px rgba(251, 191, 36, 0.5);
+            letter-spacing: 0.15em;
+            margin-top: 1rem;
+            padding: 0.5rem 2rem;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+            border-radius: 12px;
+            border: 2px solid rgba(251, 191, 36, 0.4);
+            display: inline-block;
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(251, 191, 36, 0.6);
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-top: -2rem;
+            position: relative;
+            z-index: 10;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .stat-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .stat-icon svg {
+            width: 28px;
+            height: 28px;
+            color: white;
+        }
+
+        .stat-icon.blue {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        }
+
+        .stat-icon.green {
+            background: linear-gradient(135deg, #10b981, #047857);
+        }
+
+        .stat-icon.orange {
+            background: linear-gradient(135deg, #f97316, #c2410c);
+        }
+
+        .stat-content p {
+            font-size: 0.75rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-content h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        /* Search Bar */
+        .search-container {
+            max-width: 500px;
+            margin: 0 auto 2.5rem;
+            position: relative;
+        }
+
+        .search-container svg {
+            position: absolute;
+            left: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            color: #94a3b8;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3.5rem;
+            border-radius: 50px;
+            border: 2px solid #e2e8f0;
+            font-size: 0.95rem;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #dc2626;
+            box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
+        }
+
+        .search-input::placeholder {
+            color: #94a3b8;
+        }
+
+        /* Election Unit Section */
+        .election-unit {
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .unit-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .unit-header .line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #cbd5e1, transparent);
+        }
+
+        .unit-header h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #991b1b;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #fef2f2, #fee2e2);
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            border: 1px solid #fecaca;
+            white-space: nowrap;
+        }
+
+        /* Polling Zone Cards Grid */
+        .zones-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Polling Zone Card */
+        .zone-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .zone-card:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 12px 40px rgba(59, 130, 246, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .zone-card-header {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .zone-badge-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .zone-badge {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.35rem 0.6rem;
+            border-radius: 6px;
+        }
+
+        .zone-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .zone-voter-count {
+            text-align: right;
+        }
+
+        .zone-voter-count span:first-child {
+            display: block;
+            font-size: 0.65rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .zone-voter-count span:last-child {
+            display: block;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .zone-card-body {
+            padding: 1.25rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .zone-location {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .zone-location svg {
+            width: 16px;
+            height: 16px;
+            color: #ef4444;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .zone-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            color: #d97706;
+            background: linear-gradient(135deg, #fffbeb, #fef3c7);
+            padding: 0.6rem 0.75rem;
+            border-radius: 8px;
+            border: 1px solid #fde68a;
+        }
+
+        .zone-note svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* Hamlet Distribution */
+        .hamlet-section {
+            margin-top: auto;
+            padding-top: 0.75rem;
+        }
+
+        .hamlet-section-title {
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.75rem;
+        }
+
+        /* New Visual Distribution */
+        .hamlet-visual {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        /* Donut Chart */
+        .donut-chart {
+            width: 80px;
+            height: 80px;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .donut-chart svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .donut-chart circle {
+            fill: none;
+            stroke-width: 8;
+            transition: stroke-dashoffset 0.8s ease, opacity 0.3s ease;
+        }
+
+        .donut-chart .donut-bg {
+            stroke: #e2e8f0;
+        }
+
+        .donut-chart .donut-segment {
+            cursor: pointer;
+        }
+
+        .donut-chart .donut-segment:hover {
+            opacity: 0.8;
+            stroke-width: 10;
+        }
+
+        .donut-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .donut-center-count {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1e293b;
+            line-height: 1;
+        }
+
+        .donut-center-label {
+            font-size: 0.5rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+
+        /* Hamlet Legend */
+        .hamlet-legend {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .hamlet-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0.5rem;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .hamlet-legend-item:hover {
+            background: #f1f5f9;
+        }
+
+        .hamlet-legend-item.active {
+            background: #eff6ff;
+        }
+
+        .hamlet-color-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .hamlet-legend-info {
+            flex: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hamlet-legend-name {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #334155;
+        }
+
+        .hamlet-legend-stats {
+            text-align: right;
+        }
+
+        .hamlet-legend-count {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .hamlet-legend-percent {
+            font-size: 0.65rem;
+            color: #64748b;
+        }
+
+        /* Stacked Bar */
+        .stacked-bar-container {
+            margin-top: 0.75rem;
+        }
+
+        .stacked-bar {
+            height: 8px;
+            border-radius: 10px;
+            display: flex;
+            overflow: hidden;
+            background: #e2e8f0;
+        }
+
+        .stacked-segment {
+            height: 100%;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .stacked-segment:hover {
+            filter: brightness(1.1);
+            transform: scaleY(1.3);
+        }
+
+        .stacked-segment:first-child {
+            border-radius: 10px 0 0 10px;
+        }
+
+        .stacked-segment:last-child {
+            border-radius: 0 10px 10px 0;
+        }
+
+        .stacked-segment:only-child {
+            border-radius: 10px;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: absolute;
+            background: #1e293b;
+            color: white;
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            z-index: 100;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            transform: translate(-50%, -100%);
+            margin-top: -8px;
+        }
+
+        .tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-top-color: #1e293b;
+        }
+
+        .tooltip.show {
+            opacity: 1;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 4rem;
+            padding: 2rem 1rem;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        .footer p+p {
+            margin-top: 0.25rem;
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #64748b;
+        }
+
+        .no-results svg {
+            width: 48px;
+            height: 48px;
+            color: #cbd5e1;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-banner h1 {
+                font-size: 1.1rem;
+            }
+
+            .zones-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .unit-header h2 {
+                font-size: 1rem;
+                padding: 0.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Banner -->
+    <header class="header-banner">
+        <div class="header-content">
+            <svg class="vote-icon" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <h1>Danh sách Khu vực bỏ phiếu</h1>
+            <p class="subtitle">Bầu cử đại biểu Quốc hội khóa XVI và đại biểu HĐND các cấp nhiệm kỳ 2026 - 2031</p>
+            <p class="location">XÃ TÂN NHỰT</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Stats Section -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <p>Tổng số cử tri</p>
+                    <h3 id="total-voters">78.682</h3>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="9" y1="3" x2="9" y2="21"></line>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <p>Khu vực bỏ phiếu</p>
+                    <h3 id="total-zones">30</h3>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <p>Số ấp tham gia</p>
+                    <h3 id="total-hamlets">61</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" class="search-input" id="search-input" placeholder="Tìm kiếm theo ấp hoặc địa điểm...">
+        </div>
+
+        <!-- Main Content -->
+        <main id="main-content"></main>
+
+        <!-- No Results -->
+        <div class="no-results" id="no-results" style="display: none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <p>Không tìm thấy kết quả nào phù hợp.</p>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Dữ liệu trích xuất từ văn bản: KHU VUC BAU CU.xlsx</p>
+            <p>Ủy ban nhân dân Xã Tân Nhựt</p>
+        </footer>
+    </div>
+
+    <script>
+        // Election Data - Complete data from XML
+        const ELECTION_DATA = [
+            {
+                unitName: "Đơn vị bầu cử số 01",
+                zones: [
+                    {
+                        id: 1,
+                        location: "Trường Tiểu học Tân Nhựt",
+                        totalVoters: 3178,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 1", count: 2008 },
+                            { name: "Ấp 3", count: 1170 }
+                        ]
+                    },
+                    {
+                        id: 2,
+                        location: "Khu lưu trú thanh niên công nhân Lê Minh Xuân (đường số 6, xã Tân Nhựt)",
+                        totalVoters: 3302,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 2", count: 1151 },
+                            { name: "Ấp 6", count: 2151 }
+                        ]
+                    },
+                    {
+                        id: 3,
+                        location: "Văn phòng ấp 5, 6, 7, 8",
+                        totalVoters: 1618,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 5", count: 826 },
+                            { name: "Ấp 7", count: 792 }
+                        ]
+                    }
+                ]
+            },
+            {
+                unitName: "Đơn vị bầu cử số 02",
+                zones: [
+                    {
+                        id: 4,
+                        location: "Ban Chỉ huy Quân sự xã Tân Nhựt (cũ)",
+                        totalVoters: 1889,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 4", count: 1889 }
+                        ]
+                    },
+                    {
+                        id: 5,
+                        location: "Văn phòng ấp 9",
+                        totalVoters: 3708,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 8", count: 1206 },
+                            { name: "Ấp 9", count: 1072 },
+                            { name: "Ấp 10", count: 1430 }
+                        ]
+                    },
+                    {
+                        id: 6,
+                        location: "Nhà bà Phan Thị Mỹ Khuyên (A8/25 ấp 19, xã Tân Nhựt)",
+                        totalVoters: 2249,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 19", count: 1272 },
+                            { name: "Ấp 20", count: 1043 }
+                        ]
+                    }
+                ]
+            },
+            {
+                unitName: "Đơn vị bầu cử số 03",
+                zones: [
+                    {
+                        id: 7,
+                        location: "Điểm sinh hoạt văn hóa thể dục thể thao xã Tân Nhựt (B10/202A, Ấp 12 đường Trương Văn Đa, xã Tân Nhựt)",
+                        totalVoters: 1872,
+                        note: "Hiện không có điện nước",
+                        hamlets: [
+                            { name: "Ấp 12", count: 790 },
+                            { name: "Ấp 13", count: 1082 }
+                        ]
+                    },
+                    {
+                        id: 8,
+                        location: "Văn phòng ấp 14, 15",
+                        totalVoters: 2305,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 14", count: 1127 },
+                            { name: "Ấp 15", count: 1178 }
+                        ]
+                    },
+                    {
+                        id: 9,
+                        location: "Văn phòng ấp 16",
+                        totalVoters: 3286,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 11", count: 1241 },
+                            { name: "Ấp 16", count: 2045 }
+                        ]
+                    }
+                ]
+            },
+            {
+                unitName: "Đơn vị bầu cử số 04",
+                zones: [
+                    {
+                        id: 10,
+                        location: "Nhà ông Phạm Tấn Ngọc (địa chỉ: D17/24 ấp 17, xã Tân Nhựt)",
+                        totalVoters: 2108,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 17", count: 1112 },
+                            { name: "Ấp 18", count: 996 }
+                        ]
+                    },
+                    {
+                        id: 11,
+                        location: "Mầm non Hoa Quỳnh (số 1481 Nguyễn Cửu Phú, ấp 21, xã Tân Nhựt)",
+                        totalVoters: 3552,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 21", count: 1583 },
+                            { name: "Ấp 22", count: 1969 }
+                        ]
+                    },
+                    {
+                        id: 12,
+                        location: "Trường Tiểu học Tân Kiên (số 2 đường số 2, khu tái định cư, ấp 24 xã Tân Nhựt)",
+                        totalVoters: 2276,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 23", count: 1194 },
+                            { name: "Ấp 24", count: 1082 }
+                        ]
+                    }
+                ]
+            },
+            {
+                unitName: "Đơn vị bầu cử số 05",
+                zones: [
+                    {
+                        id: 13,
+                        location: "Nhà ông Kiều Công Tâm (B11/10E ấp 25, xã Tân Nhựt)",
+                        totalVoters: 2934,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 25", count: 1089 },
+                            { name: "Ấp 26", count: 1845 }
+                        ]
+                    },
+                    {
+                        id: 14,
+                        location: "Văn phòng ấp khu Tân Tạo (CX1 đường số 7 KCD Tân Tạo, ấp 27, xã Tân Nhựt)",
+                        totalVoters: 2270,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 27", count: 1126 },
+                            { name: "Ấp 28", count: 1144 }
+                        ]
+                    },
+                    {
+                        id: 15,
+                        location: "Nhà ông Đinh Thanh Vũ (B7/19 ấp 31, xã Tân Nhựt)",
+                        totalVoters: 2870,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 29", count: 986 },
+                            { name: "Ấp 30", count: 1014 },
+                            { name: "Ấp 31", count: 870 }
+                        ]
+                    }
+                ]
+            },
+            {
+                unitName: "Đơn vị bầu cử số 06",
+                zones: [
+                    {
+                        id: 16,
+                        location: "Nhà ông Kiều Tính Ngưỡng (B3/28 ấp 33, xã Tân Nhựt, Thành phố Hồ Chí Minh)",
+                        totalVoters: 3330,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 32", count: 1194 },
+                            { name: "Ấp 33", count: 1140 },
+                            { name: "Ấp 34", count: 996 }
+                        ]
+                    },
+                    {
+                        id: 17,
+                        location: "Phòng 1 cửa - Trụ sở Ủy ban nhân dân xã Tân Kiên (cũ) (B8/29 ấp 36, xã Tân Nhựt, Thành phố Hồ Chí Minh)",
+                        totalVoters: 2831,
+                        note: "Hiện không có điện nước",
+                        hamlets: [
+                            { name: "Ấp 35", count: 1054 },
+                            { name: "Ấp 36", count: 875 },
+                            { name: "Ấp 37", count: 902 }
+                        ]
+                    },
+                    {
+                        id: 18,
+                        location: "Trường THCS Tân Kiên (Số 92 Bàu Gốc, ấp 38, xã Tân Nhựt, Thành phố Hồ Chí Minh)",
+                        totalVoters: 2231,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 38", count: 1127 },
+                            { name: "Ấp 39", count: 1104 }
+                        ]
+                    }
+                ]
+            },
+            {
+                unitName: "Đơn vị bầu cử số 07",
+                zones: [
+                    {
+                        id: 19,
+                        location: "Văn phòng ấp 39 - 42 (Số 34 đường Dương Đình Cúc, ấp 44, xã Tân Nhựt)",
+                        totalVoters: 3219,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 40", count: 2016 },
+                            { name: "Ấp 44", count: 1203 }
+                        ]
+                    },
+                    {
+                        id: 20,
+                        location: "Nhà ông Lê Văn Y (C11/19B ấp 41, xã Tân Nhựt)",
+                        totalVoters: 1457,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 41", count: 1457 }
+                        ]
+                    },
+                    {
+                        id: 21,
+                        location: "Nhà ông Nguyễn Văn Phi (C15/4U đường Huỳnh Bá Chánh, ấp 42, xã Tân Nhựt)",
+                        totalVoters: 2914,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 42", count: 1201 },
+                            { name: "Ấp 43", count: 1713 }
+                        ]
+                    }
+                ]
+            },
+            {
+                unitName: "Đơn vị bầu cử số 08",
+                zones: [
+                    {
+                        id: 22,
+                        location: "Văn phòng ấp 45",
+                        totalVoters: 2325,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 45", count: 1201 },
+                            { name: "Ấp 46", count: 1124 }
+                        ]
+                    },
+                    {
+                        id: 23,
+                        location: "Trường Tiểu học Lương Thế Vinh (cũ)",
+                        totalVoters: 2268,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 47", count: 880 },
+                            { name: "Ấp 48", count: 1388 }
+                        ]
+                    },
+                    {
+                        id: 24,
+                        location: "Văn phòng ấp 49",
+                        totalVoters: 3441,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 49", count: 2009 },
+                            { name: "Ấp 50", count: 1432 }
+                        ]
+                    }
+                ]
+            },
+            {
+                unitName: "Đơn vị bầu cử số 09",
+                zones: [
+                    {
+                        id: 25,
+                        location: "Văn phòng ấp 51",
+                        totalVoters: 1557,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 51", count: 1557 }
+                        ]
+                    },
+                    {
+                        id: 26,
+                        location: "Văn phòng ấp 52",
+                        totalVoters: 3256,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 52", count: 1602 },
+                            { name: "Ấp 53", count: 1654 }
+                        ]
+                    },
+                    {
+                        id: 27,
+                        location: "Trường Tiểu học Tân Túc",
+                        totalVoters: 2609,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 54", count: 960 },
+                            { name: "Ấp 59", count: 1649 }
+                        ]
+                    }
+                ]
+            },
+            {
+                unitName: "Đơn vị bầu cử số 10",
+                zones: [
+                    {
+                        id: 28,
+                        location: "Văn phòng ấp 55",
+                        totalVoters: 1205,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 55", count: 1205 }
+                        ]
+                    },
+                    {
+                        id: 29,
+                        location: "Trường Tiểu học Tân Túc 2",
+                        totalVoters: 3157,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 56", count: 871 },
+                            { name: "Ấp 58", count: 2286 }
+                        ]
+                    },
+                    {
+                        id: 30,
+                        location: "Trường Mầm non Hoàng Anh 2",
+                        totalVoters: 3399,
+                        note: "",
+                        hamlets: [
+                            { name: "Ấp 57", count: 1015 },
+                            { name: "Ấp 60", count: 1118 },
+                            { name: "Ấp 61", count: 1266 }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // Color palette for hamlets
+        const COLORS = [
+            '#3b82f6', // Blue
+            '#10b981', // Emerald  
+            '#f59e0b', // Amber
+            '#ef4444', // Red
+            '#8b5cf6', // Violet
+            '#ec4899', // Pink
+            '#06b6d4', // Cyan
+            '#84cc16'  // Lime
+        ];
+
+        // Format number with Vietnamese locale
+        function formatNumber(num) {
+            return num.toLocaleString('vi-VN');
+        }
+
+        // Create donut chart SVG
+        function createDonutChart(hamlets, totalVoters, zoneId) {
+            const radius = 32;
+            const circumference = 2 * Math.PI * radius;
+            let currentOffset = 0;
+
+            const segments = hamlets.map((hamlet, idx) => {
+                const percentage = (hamlet.count / totalVoters) * 100;
+                const dashLength = (percentage / 100) * circumference;
+                const dashOffset = circumference - currentOffset;
+                currentOffset += dashLength;
+
+                return `<circle 
+                    class="donut-segment" 
+                    cx="40" cy="40" r="${radius}"
+                    stroke="${COLORS[idx % COLORS.length]}"
+                    stroke-dasharray="${dashLength} ${circumference - dashLength}"
+                    stroke-dashoffset="${dashOffset}"
+                    data-hamlet="${hamlet.name}"
+                    data-count="${hamlet.count}"
+                    data-zone="${zoneId}"
+                ></circle>`;
+            }).join('');
+
+            return `
+                <div class="donut-chart">
+                    <svg viewBox="0 0 80 80">
+                        <circle class="donut-bg" cx="40" cy="40" r="${radius}"></circle>
+                        ${segments}
+                    </svg>
+                    <div class="donut-center">
+                        <span class="donut-center-count">${hamlets.length}</span>
+                        <span class="donut-center-label">Ấp</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Create hamlet legend
+        function createHamletLegend(hamlets, totalVoters) {
+            return hamlets.map((hamlet, idx) => {
+                const percentage = Math.round((hamlet.count / totalVoters) * 100);
+                return `
+                    <div class="hamlet-legend-item" data-index="${idx}">
+                        <span class="hamlet-color-dot" style="background: ${COLORS[idx % COLORS.length]}"></span>
+                        <div class="hamlet-legend-info">
+                            <span class="hamlet-legend-name">${hamlet.name}</span>
+                            <div class="hamlet-legend-stats">
+                                <span class="hamlet-legend-count">${formatNumber(hamlet.count)}</span>
+                                <span class="hamlet-legend-percent">${percentage}%</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Create stacked bar
+        function createStackedBar(hamlets, totalVoters) {
+            const segments = hamlets.map((hamlet, idx) => {
+                const percentage = (hamlet.count / totalVoters) * 100;
+                return `<div class="stacked-segment" 
+                    style="width: ${percentage}%; background: ${COLORS[idx % COLORS.length]}"
+                    title="${hamlet.name}: ${formatNumber(hamlet.count)} (${Math.round(percentage)}%)"
+                ></div>`;
+            }).join('');
+
+            return `
+                <div class="stacked-bar-container">
+                    <div class="stacked-bar">
+                        ${segments}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Create polling zone card HTML
+        function createZoneCard(zone) {
+            const noteHTML = zone.note ? `
+                <div class="zone-note">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <span>${zone.note}</span>
+                </div>
+            ` : '';
+
+            return `
+                <div class="zone-card" data-zone-id="${zone.id}">
+                    <div class="zone-card-header">
+                        <div class="zone-badge-group">
+                            <span class="zone-badge">KV ${zone.id}</span>
+                            <span class="zone-title">Khu vực bỏ phiếu số ${zone.id}</span>
+                        </div>
+                        <div class="zone-voter-count">
+                            <span>Tổng cử tri</span>
+                            <span>${formatNumber(zone.totalVoters)}</span>
+                        </div>
+                    </div>
+                    <div class="zone-card-body">
+                        <div class="zone-location">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span>${zone.location}</span>
+                        </div>
+                        ${noteHTML}
+                        <div class="hamlet-section">
+                            <p class="hamlet-section-title">Phân bố cử tri theo ấp</p>
+                            <div class="hamlet-visual">
+                                ${createDonutChart(zone.hamlets, zone.totalVoters, zone.id)}
+                                <div class="hamlet-legend">
+                                    ${createHamletLegend(zone.hamlets, zone.totalVoters)}
+                                </div>
+                            </div>
+                            ${createStackedBar(zone.hamlets, zone.totalVoters)}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Create election unit HTML
+        function createUnitHTML(unit) {
+            const zonesHTML = unit.zones.map(zone => createZoneCard(zone)).join('');
+            return `
+        <section class="election-unit">
+          <div class="unit-header">
+            <div class="line"></div>
+            <h2>${unit.unitName}</h2>
+            <div class="line"></div>
+          </div>
+          <div class="zones-grid">
+            ${zonesHTML}
+          </div>
+        </section>
+      `;
+        }
+
+        // Render all data
+        function renderData(data) {
+            const mainContent = document.getElementById('main-content');
+            const noResults = document.getElementById('no-results');
+
+            if (data.length === 0) {
+                mainContent.innerHTML = '';
+                noResults.style.display = 'block';
+                return;
+            }
+
+            noResults.style.display = 'none';
+            mainContent.innerHTML = data.map(unit => createUnitHTML(unit)).join('');
+        }
+
+        // Filter data based on search term
+        function filterData(searchTerm) {
+            if (!searchTerm) return ELECTION_DATA;
+
+            const lowerTerm = searchTerm.toLowerCase();
+
+            return ELECTION_DATA.map(unit => ({
+                ...unit,
+                zones: unit.zones.filter(zone =>
+                    zone.location.toLowerCase().includes(lowerTerm) ||
+                    zone.hamlets.some(h => h.name.toLowerCase().includes(lowerTerm)) ||
+                    zone.id.toString().includes(lowerTerm)
+                )
+            })).filter(unit => unit.zones.length > 0);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderData(ELECTION_DATA);
+
+            // Search functionality
+            const searchInput = document.getElementById('search-input');
+            let debounceTimer;
+
+            searchInput.addEventListener('input', (e) => {
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(() => {
+                    const filteredData = filterData(e.target.value.trim());
+                    renderData(filteredData);
+                }, 300);
+            });
+        });
+    </script>
+</body>
+
+</html>
